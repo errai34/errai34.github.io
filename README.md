@@ -12,6 +12,6 @@ The `essay-*.html` files contain the essays, science posts, Theoria and the full
 
 ## Publishing
 
-GitHub Pages serves the root of the main branch at https://errai34.github.io/. GitHub runs Jekyll to generate the permalinks. For a local preview, run `jekyll serve` in the repository root. To move domains, update canonical URLs, social metadata, the sitemap and robots.txt.
+GitHub Pages serves the root of the main branch at https://www.iciuca.com/. GitHub runs Jekyll to generate the permalinks. For a local preview, run `jekyll serve` in the repository root. To move domains, update canonical URLs, social metadata, the sitemap and robots.txt.
 
 Poetry, prose and photographs © Ioana Ciucă.
