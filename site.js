@@ -43,8 +43,9 @@ const posts = [
 const projects = {
  rubin: {
   paragraphs:[
-   'A point of light appears near the centre of a galaxy. Are we seeing a star explode, or a black hole tear one apart? What would we need to observe next to tell the difference?',
-   'I’m the project scientist on a team at Stanford building an AI co-scientist for the Vera C. Rubin Observatory. We want astronomers to be able to see the evidence for each explanation, challenge it and decide together where to point a telescope next.'
+   'Say it’s late in San Francisco and you’re just waking up in Bucharest. A few hours ago, something lit up in a distant galaxy. It’s already fading. What have we learnt so far? What would you observe next?',
+   'Rubin will send us millions of alerts a night. Somewhere in there we may come across something none of us has ever seen before. How would we know?',
+   'I’m the project scientist on our Hoffman–Yee team at Stanford. We’re building an AI co-scientist to help us pick up where our collaborators left off, question our favourite explanations and work out together what’s going on.'
   ],
   links:[['Our Stanford HAI Hoffman–Yee project',grant],['Vera C. Rubin Observatory','https://rubinobservatory.org/']]
  },

@@ -86,16 +86,9 @@ h1 em{letter-spacing:-.045em}
 .solid,.textlink{display:inline-flex;align-items:center;justify-content:center;font:500 1rem/1.5 var(--sans);min-height:42px}
 .solid{color:var(--paper);background:var(--ink);padding:13px 24px;border-radius:60px}
 .solid:hover{background:var(--garnet);color:var(--paper)}
-.author{max-width:960px;display:grid;align-items:center;grid-template-columns:34% 1fr;gap:clamp(3rem,8vw,9rem)}
-/* Keep the page's paper texture behind the painting, fading it in at the margins. */
-.photo{width:100%;max-width:324px;justify-self:center;position:relative;z-index:9;
-  background:radial-gradient(closest-side,var(--paper) 82%,transparent 100%)}
-.photo img{width:100%;height:auto;aspect-ratio:1;display:block;mix-blend-mode:multiply;
-  --portrait-edge:radial-gradient(ellipse 50% 50% at 50% 50%,#000 76%,#000e 83%,#0007 92%,transparent 100%);
-  -webkit-mask-image:var(--portrait-edge);mask-image:var(--portrait-edge)}
-[data-theme=night] .photo img{mix-blend-mode:normal}
+.author{max-width:45rem;text-align:center}
 .words h2{font-size:clamp(3rem,4.6vw,4.85rem)}
-.words p{font-size:clamp(1.11rem,1.41vw,1.42rem);margin:1.2rem 0;max-width:42ch;text-wrap:pretty}
+.words p{font:400 clamp(1.35rem,1.85vw,1.78rem)/1.5 var(--serif);letter-spacing:-.012em;margin:1.4rem auto 1rem;max-width:43ch;text-wrap:balance}
 .prose p{font-size:clamp(1.06rem,1.34vw,1.24rem);margin:.9em 0}
 footer{justify-content:space-between;padding-block:2.7rem;font-size:.97rem;gap:1.25rem;border-top:1px solid var(--line)}
 footer .brand{font-size:1.55rem}
@@ -146,7 +139,6 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
  .bio{max-width:22em;font-size:1rem;text-wrap:pretty}
  .question-text{font-size:1.325rem}.question .spot{width:128px}
  .pair{gap:6%}.pair p{font-size:1.025rem}.pair .actions{gap:1rem}
- .author{gap:7vw}.photo{width:100%}
  footer{gap:12px;font-size:.9rem}footer .brand{font-size:1.25rem}
 }
 @media(max-width:760px){
@@ -182,9 +174,8 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
  .pair section{padding:2.5rem 0}.pair .spot{width:132px;margin-bottom:.65rem}
  .pair p{margin:.9rem auto;font-size:1.02rem}.pair h2{font-size:2.7rem}
  .actions,.pair .actions{gap:1.35rem}.textlink,.solid{font-size:.985rem}
- .author{grid-template-columns:1fr;text-align:center;gap:1.4rem}
- .photo{width:min(76%,270px)}.words h2{font-size:2.8rem}
- .words p{margin:1rem auto;font-size:1.05rem;text-wrap:balance}
+ .words h2{font-size:2.8rem}
+ .words p{margin:1.12rem auto .8rem;font-size:clamp(1.23rem,5vw,1.42rem)}
  footer{flex-direction:column;gap:7px;text-align:center;padding-block:2.2rem}
  footer .brand{margin-bottom:10px}footer a{padding:5px 0}
  .entry{grid-template-columns:1fr;gap:2px}.tools{padding:10px}#story{padding-inline:7%}
@@ -201,7 +192,7 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
  .bio{max-width:18rem}
 }
 /* Small groupings keep the homepage light while the reading panels carry the detail. */
-.bio{max-width:43ch}
+.bio{max-width:46ch}
 .intro{min-width:0}
 .question{min-width:0;transition:color .25s}
 .question-copy{display:flex;align-items:center;flex-direction:column;gap:.55rem;min-width:0}
@@ -297,7 +288,7 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
 @media print{
  :root[data-theme=night] [data-art=day]{display:block}
  :root[data-theme=night] [data-art=night]{display:none}
- [data-theme=night] .photo img,[data-theme=night] .panorama{mix-blend-mode:multiply}
+ [data-theme=night] .panorama{mix-blend-mode:multiply}
  [data-theme=night] .spot{filter:none}
 
  :root{--paper:white!important;--ink:black!important;--garnet:#701629!important;--soft:#444!important;--prose:#111!important;--line:#ddd!important;color-scheme:light!important}
