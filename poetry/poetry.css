@@ -1,0 +1,58 @@
+/* Arcadia shares the homepage colours, paper and type. */
+.reading .mast { gap: clamp(.9rem,2.5vw,2.5rem) }
+.collection-link { margin-left:auto; font-size:1rem; padding:.65rem 0 }
+.reading #night { margin-left:0 }
+.reading h1 { white-space:normal; text-wrap:balance; line-height:1.06 }
+.collection { max-width:47rem; margin:auto; padding:clamp(1.5rem,4vh,4rem) 0 4rem }
+.collection .book { width:clamp(106px,10vw,145px); margin:0 auto }
+.collection h1 { font-size:clamp(3.65rem,6.5vw,6.2rem); text-align:center; margin:.1em auto .58em }
+.contents { padding:0; margin:0; list-style:none; border-bottom:1px solid var(--line) }
+.contents a { border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:baseline; padding:1.25rem .05rem }
+.contents span { font:400 clamp(1.4rem,2.36vw,1.92rem)/1.17 var(--serif); letter-spacing:-.023em; text-wrap:balance }
+.contents time { font-size:.9rem }
+.afterword { text-align:center; margin-top:2rem }
+.poem { width:min(100%,38rem); margin:0 auto; padding:clamp(2rem,8vh,6rem) 0 4rem }
+.verse { max-width:32rem }
+.dateline { display:flex; align-items:center; gap:.8rem; color:var(--garnet); font-size:.95rem }
+.dateline a { padding:.45rem 0 }
+.dateline a:hover,.next:hover em,.collection-link:hover { text-decoration:underline; text-underline-offset:.23em; text-decoration-thickness:1px }
+.poem h1 { margin:.24em 0 .7em; font-size:clamp(2.6rem,5vw,4.45rem); letter-spacing:-.041em; overflow-wrap:anywhere }
+.by { display:none }
+.stanzas { color:var(--prose); font:400 clamp(1.24rem,1.7vw,1.452rem)/1.57 var(--serif); text-wrap:pretty }
+.stanzas p+p { margin-top:1.04em }
+.verse p { padding-left:1em; text-indent:-1em; text-indent:-1em each-line; line-height:1.54; text-wrap:wrap }
+.verse p+p { margin-top:1.22em }
+.stanzas figure { margin-top:2em }
+.stanzas img { width:100%; height:auto; display:block }
+.stanzas figcaption { font:400 .9rem/1.5 var(--sans); color:var(--soft); margin-top:.65em }
+.turn { display:flex; justify-content:space-between; gap:1.6rem; align-items:center; border-top:1px solid var(--line); margin-top:3.5rem; padding-top:1.8rem }
+.turn .textlink { flex:none }
+.next { display:grid; gap:.37rem; text-align:right; max-width:65% }
+.next>span { color:var(--garnet); font:500 .92rem/1.36 var(--sans) }
+.next em { font:italic 1.46rem/1.18 var(--serif); text-wrap:balance; letter-spacing:-.018em }
+@supports not (text-indent: -1em each-line) {
+ .verse p { padding:0; text-indent:0 }
+}
+@media (max-width:580px) {
+ .reading .mast { gap:14px }
+ .collection-link { font-size:.94rem }
+ .contents a { padding:1rem 0; grid-template-columns:1fr; gap:.36rem }
+ .contents time { font-size:.82rem }
+ .contents span { font-size:1.52rem }
+ .collection { padding-top:.8rem }
+ .poem { padding:1.65rem 0 3rem }
+ .poem h1 { font-size:clamp(2.35rem,10.6vw,3.35rem) }
+ .verse .stanzas { font-size:clamp(1.09rem,4.61vw,1.27rem) }
+ .turn { gap:1.1rem; padding-top:1.4rem; margin-top:2.4rem }
+ .next em { font-size:1.27rem }
+}
+@media print {
+ .reading .masthead,.turn,.afterword,.collection .book { display:none }
+ .reading .poem { max-width:none; width:100%; padding:0 }
+ .poem h1 { font-size:28pt; margin:.14em 0 .35em }
+ .by { display:block; margin-bottom:1.5em; font-size:11pt }
+ .stanzas { font-size:13pt; line-height:1.43; color:black }
+ .stanzas p,.stanzas figure { break-inside:avoid }
+ .stanzas img { max-width:16rem }
+ .contents a { padding:.9rem 0 }
+}
