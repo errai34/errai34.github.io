@@ -32,3 +32,17 @@
  .prose pre code { width:auto }
  .prose iframe, .prose video { display:none }
 }
+/* Keep the essay navigation in flow at the narrow menu breakpoint. */
+.essay .turn { position:static; padding-inline:0; padding-bottom:0; box-shadow:none; background:none; border-bottom:0; font:400 1rem/1.5 var(--sans) }
+.essay .turn a { padding:0; border:0 }
+.essay .turn .next { text-align:right }
+.essay .turn .textlink { font:500 1rem/1.5 var(--sans) }
+.essay .prose p { font:inherit; margin:0 }
+.essay .prose > * + p { margin-top:1.08em }
+.essay .prose :is(h2,h3) + p { margin-top:.63em }
+.essay .prose a { display:inline }
+@media (max-width:440px) {
+ .essay .turn { gap:1rem }
+ .essay .turn .textlink { font-size:.94rem }
+ .essay .turn .next { min-width:0; overflow-wrap:anywhere }
+}
