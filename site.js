@@ -45,7 +45,7 @@ const projects = {
   paragraphs:[
    "It’s late in San Francisco and you’re just waking up in Bucharest. A few hours ago, something lit up in a distant galaxy. It’s already fading. I’m handing over to you. What have we learnt so far? What would you observe next?",
    "Rubin will send us millions of alerts a night. How do we keep track of what we’ve learnt about each object, what we’ve ruled out and where we disagree?",
-   "I’m the project scientist on our Hoffman–Yee team at Stanford. We’re building an AI co-scientist to help us pick up where our collaborators left off. If we have two competing explanations, which observation would tell them apart?"
+   "I’m the project scientist on our Hoffman–Yee team at Stanford. We’re building an AI co-scientist to help you pick up where I left off. If two explanations still fit what we’ve seen, we want it to help us work out which observation could tell them apart."
   ],
   links:[['Our Stanford HAI Hoffman–Yee project',grant],['Vera C. Rubin Observatory','https://rubinobservatory.org/']]
  },
@@ -53,8 +53,8 @@ const projects = {
   paragraphs:[
    "I lead the Frontier AI pillar at Stanford’s Center for Decoding the Universe. I’m interested in how we build collaborative AI systems that help us discover something new and make sense of what we’ve found.",
    "With ReplicationBench, we started with science we’d already done. We worked with the authors of 20 astrophysics papers to design 111 research tasks. Could an AI agent reproduce a result and get there for the right reasons?",
-   "When I went looking for nearby galaxies with DiscoveryAgent, some dwarf galaxies fooled us twice. We placed them too far away using their images alone, and again using their brightness alone. Combining the two brought our estimates much closer to what their spectra told us.",
-   "Here, we had an independent way to check. What would convince us if we came across something we’d never seen before?"
+   "When I went looking for nearby galaxies with DiscoveryAgent, some dwarf galaxies fooled us twice. We placed them too far away using their images alone, and again using their brightness alone. I asked DiscoveryAgent to use both. This time, our distance estimates improved.",
+   "How did we know? We could check our estimates against redshifts measured from the galaxies’ spectra. What would convince us if we came across something we’d never seen before?"
   ],
   links:[['DiscoveryAgent',paperURL('discovery')],['ReplicationBench',paperURL('replication')],['Watch my CosmicAI seminar',seminar],['Sparks of Science',paperURL('sparks')],['HypoGen · Open data','https://huggingface.co/datasets/UniverseTBD/hypogen-dr1'],['Theoria · A personal essay','theoria/']]
  },
