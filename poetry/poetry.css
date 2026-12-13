@@ -3,9 +3,18 @@
 .collection-link { margin-left:auto; font-size:1rem; padding:.65rem 0 }
 .reading #night { margin-left:0 }
 .reading h1 { white-space:normal; text-wrap:balance; line-height:1.06 }
-.collection { max-width:47rem; margin:auto; padding:clamp(1.5rem,4vh,4rem) 0 4rem }
-.collection .book { width:clamp(106px,10vw,145px); margin:0 auto }
-.collection h1 { font-size:clamp(3.65rem,6.5vw,6.2rem); text-align:center; margin:.1em auto .58em }
+#poetry #night { margin-left:auto }
+.collection { max-width:47rem; margin:auto; padding:clamp(.75rem,2.8vh,2.5rem) 0 4rem }
+.collection .book { width:clamp(98px,9vw,128px); margin:0 auto }
+.collection h1 { font-size:clamp(3.5rem,5.6vw,5.4rem); text-align:center; margin:.02em auto .15em }
+.collection-views { display:flex; justify-content:center; gap:clamp(1.85rem,3.3vw,3rem); margin:0 auto clamp(1.35rem,3.6vh,2.25rem) }
+.collection-views a { display:inline-flex; align-items:center; min-height:46px; color:var(--ink);
+ font:400 clamp(1.36rem,1.8vw,1.64rem)/1.25 var(--serif); letter-spacing:-.02em;
+ border-bottom:1px solid transparent }
+.collection-views a:hover { color:var(--garnet); border-color:var(--line) }
+:root:not(:target) .collection-views a[href="#poetry"],
+#all-writing:target .collection-views a[href="#all-writing"] { color:var(--garnet); border-color:currentColor }
+:root:not(:target) .collection .contents li:not([data-kind="poem"]) { display:none }
 .contents { padding:0; margin:0; list-style:none; border-bottom:1px solid var(--line) }
 .contents a { border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:baseline; padding:1.25rem .05rem }
 .contents span { font:400 clamp(1.4rem,2.36vw,1.92rem)/1.17 var(--serif); letter-spacing:-.023em; text-wrap:balance }
@@ -47,7 +56,7 @@
  .next em { font-size:1.27rem }
 }
 @media print {
- .reading .masthead,.turn,.afterword,.collection .book { display:none }
+ .reading .masthead,.turn,.afterword,.collection .book,.collection-views { display:none }
  .reading .poem { max-width:none; width:100%; padding:0 }
  .poem h1 { font-size:28pt; margin:.14em 0 .35em }
  .by { display:block; margin-bottom:1.5em; font-size:11pt }

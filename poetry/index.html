@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="all-writing">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Poetry · Arcadia · Ioana Ciucă</title>
+<title>Arcadia · Ioana Ciucă</title>
 <meta name="author" content="Ioana Ciucă">
-<meta name="description" content="Poems and prose poems by Ioana Ciucă, collected in Arcadia.">
-<meta property="og:title" content="Poetry · Arcadia · Ioana Ciucă">
+<meta name="description" content="Poetry, essays and science writing by Ioana Ciucă, collected in Arcadia.">
+<meta property="og:title" content="Arcadia · Ioana Ciucă">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.iciuca.com/poetry/">
 <meta name="color-scheme" content="light dark">
@@ -22,11 +22,11 @@ try {
 } catch {}
 </script>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="poetry.css">
+<link rel="stylesheet" href="poetry.css?v=arcadia-2">
 <script defer src="theme.js"></script>
 <noscript><style>#night{display:none}</style></noscript>
 </head>
-<body class="reading">
+<body class="reading" id="poetry">
 <a class="skip" href="#main">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
 <defs>
@@ -37,24 +37,48 @@ try {
 <header class="masthead">
  <div class="frame mast">
   <a class="brand" href="../index.html" aria-label="Ioana Ciucă, home">Ioana Ciucă</a>
-  <a class="collection-link" href="../index.html#writing">All writing</a>
   <button id="night" class="iconbutton" type="button" title="Switch to night mode" aria-label="Switch to night mode"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
  </div>
 </header>
 <main id="main" class="frame" tabindex="-1">
  <div class="collection">
   <div class="spot book" aria-hidden="true"></div>
-  <h1><em>Poetry</em></h1>
+  <h1><em>Arcadia</em></h1>
+  <div class="collection-views" role="navigation" aria-label="Arcadia">
+   <a href="#poetry">Poetry</a>
+   <a href="#all-writing">All Writing</a>
+  </div>
   <ol class="contents" role="list">
-   <li><a href="one-thousand-and-one-rooms.html"><span>One Thousand and One Rooms</span><time datetime="2025-12-29">29 Dec 2025</time></a></li>
-   <li><a href="immer-wo.html"><span>Immer Wo</span><time datetime="2025-10-12">12 Oct 2025</time></a></li>
-   <li><a href="these-are-not-just-words.html"><span>These are not just words</span><time datetime="2025-06-24">24 Jun 2025</time></a></li>
-   <li><a href="heres-looking-at-you-kid.html"><span>Here's looking at you, kid</span><time datetime="2024-07-14">14 Jul 2024</time></a></li>
-   <li><a href="a-love-letter-in-three-parts.html"><span>astronomy - a love letter in three parts</span><time datetime="2024-05-13">13 May 2024</time></a></li>
-   <li><a href="true-love.html"><span>True Love</span><time datetime="2023-01-06">6 Jan 2023</time></a></li>
+   <li data-kind="poem"><a href="one-thousand-and-one-rooms.html"><span>One Thousand and One Rooms</span><time datetime="2025-12-29">29 Dec 2025</time></a></li>
+   <li data-kind="essay"><a href="../all-the-big-stories/"><span>All The Big Stories</span><time datetime="2025-12-20">20 Dec 2025</time></a></li>
+   <li data-kind="essay"><a href="../one-year/"><span>Reflections on the past year</span><time datetime="2025-10-19">19 Oct 2025</time></a></li>
+   <li data-kind="poem"><a href="immer-wo.html"><span>Immer Wo</span><time datetime="2025-10-12">12 Oct 2025</time></a></li>
+   <li data-kind="science"><a href="../mini-transformer-with-numpy-a-hands-on-tutorial/"><span>🤖 Mini-Transformer with NumPy: A Hands-On Tutorial</span><time datetime="2025-09-10">10 Sep 2025</time></a></li>
+   <li data-kind="science"><a href="../our-stories-the-roots/"><span>Our story, gone supernova</span><time datetime="2025-07-02">2 Jul 2025</time></a></li>
+   <li data-kind="poem"><a href="these-are-not-just-words.html"><span>These are not just words</span><time datetime="2025-06-24">24 Jun 2025</time></a></li>
+   <li data-kind="essay"><a href="../se-fue/"><span>Se fue, se fue</span><time datetime="2025-04-27">27 Apr 2025</time></a></li>
+   <li data-kind="essay"><a href="../how-i-learnt-to-love-tech-and-why-stories-matter/"><span>How I learnt to love tech and why stories matter</span><time datetime="2025-01-08">8 Jan 2025</time></a></li>
+   <li data-kind="science"><a href="../how-i-use-ai-in-my-research-2/"><span>How I use AI in my research</span><time datetime="2025-01-02">2 Jan 2025</time></a></li>
+   <li data-kind="essay"><a href="../hey-san-francisco-2/"><span>To a city I love</span><time datetime="2024-12-26">26 Dec 2024</time></a></li>
+   <li data-kind="poem"><a href="heres-looking-at-you-kid.html"><span>Here's looking at you, kid</span><time datetime="2024-07-14">14 Jul 2024</time></a></li>
+   <li data-kind="poem"><a href="a-love-letter-in-three-parts.html"><span>astronomy - a love letter in three parts</span><time datetime="2024-05-13">13 May 2024</time></a></li>
+   <li data-kind="science"><a href="../universetbd-how-it-all-began/"><span>UniverseTBD: Big Bang done right</span><time datetime="2023-12-31">31 Dec 2023</time></a></li>
+   <li data-kind="poem"><a href="true-love.html"><span>True Love</span><time datetime="2023-01-06">6 Jan 2023</time></a></li>
   </ol>
-  <p class="afterword"><a class="textlink" href="../index.html#arcadia">Back to Arcadia</a></p>
+  <p class="afterword"><a class="textlink" href="../index.html">Back home</a></p>
  </div>
 </main>
+<script>
+ // Both links and the collection work with CSS alone.
+ function markCollection(){
+  const view=location.hash==='#all-writing'?'#all-writing':'#poetry';
+  for(const link of document.querySelectorAll('.collection-views a')){
+   if(link.hash===view) link.setAttribute('aria-current','page');
+   else link.removeAttribute('aria-current');
+  }
+ }
+ markCollection();
+ window.addEventListener('hashchange',markCollection);
+</script>
 </body>
 </html>
