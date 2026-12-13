@@ -43,24 +43,26 @@ const posts = [
 const projects = {
  rubin: {
   paragraphs:[
-   'Say it’s late in San Francisco and you’re just waking up in Bucharest. A few hours ago, something lit up in a distant galaxy. It’s already fading. What have we learnt so far? What would you observe next?',
-   'Rubin will send us millions of alerts a night. Somewhere in there we may come across something none of us has ever seen before. How would we know?',
-   'I’m the project scientist on our Hoffman–Yee team at Stanford. We’re building an AI co-scientist to help us pick up where our collaborators left off, question our favourite explanations and work out together what’s going on.'
+   "It’s late in San Francisco and you’re just waking up in Bucharest. A few hours ago, something lit up in a distant galaxy. It’s already fading. I’m handing over to you. What have we learnt so far? What would you observe next?",
+   "Rubin will send us millions of alerts a night. How do we keep track of what we’ve learnt about each object, what we’ve ruled out and where we disagree?",
+   "I’m the project scientist on our Hoffman–Yee team at Stanford. We’re building an AI co-scientist to help us pick up where our collaborators left off. If we have two competing explanations, which observation would tell them apart?"
   ],
   links:[['Our Stanford HAI Hoffman–Yee project',grant],['Vera C. Rubin Observatory','https://rubinobservatory.org/']]
  },
  agents: {
   paragraphs:[
-   'For ReplicationBench, we worked with the authors of 20 astrophysics papers to design 111 tests. Could an AI agent reproduce a result and get there for the right reasons?',
-   'I coordinate the Frontier AI pillar at Stanford’s Center for Decoding the Universe. With DiscoveryAgent, scientists can change course mid-experiment. In a search for nearby galaxies, I guided the system to use both images and measurements of how bright the galaxies were.',
-   'How do we build collaborative AI systems that help us discover the unexpected and make sense of it?'
+   "I lead the Frontier AI pillar at Stanford’s Center for Decoding the Universe. I’m interested in how we build collaborative AI systems that help us discover something new and make sense of what we’ve found.",
+   "With ReplicationBench, we started with science we’d already done. We worked with the authors of 20 astrophysics papers to design 111 research tasks. Could an AI agent reproduce a result and get there for the right reasons?",
+   "When I went looking for nearby galaxies with DiscoveryAgent, some dwarf galaxies fooled us twice. We placed them too far away using their images alone, and again using their brightness alone. Combining the two brought our estimates much closer to what their spectra told us.",
+   "Here, we had an independent way to check. What would convince us if we came across something we’d never seen before?"
   ],
   links:[['DiscoveryAgent',paperURL('discovery')],['ReplicationBench',paperURL('replication')],['Watch my CosmicAI seminar',seminar],['Sparks of Science',paperURL('sparks')],['HypoGen · Open data','https://huggingface.co/datasets/UniverseTBD/hypogen-dr1'],['Theoria · A personal essay','theoria/']]
  },
  galaxy: {
   paragraphs:[
-   'A star’s chemistry tells us about the gas it formed from. If we can work out when it was born, we can start to put the events in our Galaxy’s life in order.',
-   'During my PhD, I developed BINGO to estimate stellar ages. My collaborators and I used it to date 68,360 stars in the Milky Way. Their chemistry suggests that a collision with a smaller galaxy brought in fresh gas and sparked a burst of star formation.'
+   "A star’s chemistry tells us about the gas it formed from. By dating stars born at different times, we can follow how the gas in our Galaxy changed.",
+   "During my PhD, I developed BINGO to estimate stellar ages. My collaborators and I used it to date 68,360 stars in the Milky Way. When we lined them up by age, we noticed something curious. Early in the Galaxy’s life, the iron abundance dropped before rising again.",
+   "What could have diluted the gas? In a simulation of a galaxy much like our own, we saw the same pattern when a smaller galaxy brought in fresh gas and set off a burst of star formation. We think the Milky Way’s collision with Gaia–Sausage–Enceladus may have done much the same."
   ],
   links:[['The Gaia–Sausage–Enceladus merger',paperURL('merger')],['BINGO and the history of the Milky Way',paperURL('bingo')],['Stellar ages from Gaia spectra',paperURL('gaia')]]
  }
