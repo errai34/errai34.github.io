@@ -1,0 +1,34 @@
+.essay { width:min(100%,42rem); padding-top:clamp(2.1rem,6vh,5rem) }
+.essay h1 { margin-bottom:.55em; font-size:clamp(2.5rem,4.75vw,4.25rem) }
+.frontispiece { margin:0 0 2rem }
+.frontispiece img { display:block; width:100%; height:auto }
+.frontispiece.square { max-width:12.5rem; margin-inline:auto }
+.prose { overflow-wrap:anywhere; font-size:clamp(1.2rem,1.58vw,1.375rem); line-height:1.58 }
+.prose > * { margin:0 }
+.prose > * + *, .prose p+p { margin-top:1.08em }
+.prose a { color:var(--garnet); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em }
+.prose a:hover { color:var(--ink) }
+.prose h2,.prose h3 { color:var(--ink); margin-top:1.65em; font-size:1.52em; line-height:1.18; text-wrap:balance }
+.prose h3 { font-size:1.22em; letter-spacing:-.02em }
+.prose h2+*,.prose h3+* { margin-top:.63em }
+.prose h3 strong { font-weight:400 }
+.prose ul,.prose ol { padding-left:1.3em }
+.prose li+li { margin-top:.45em }
+.prose li::marker { color:var(--garnet) }
+.prose hr { width:4.5rem; border:0; border-top:1px solid var(--garnet); margin:2em auto; opacity:.6 }
+.prose code { font:400 .76em/1.58 ui-monospace,Menlo,Consolas,monospace }
+.prose pre { white-space:pre; font-size:1.16rem; line-height:1.36; overflow-x:auto; padding:1.25em; background:var(--tint); border-inline-start:2px solid var(--line); tab-size:4 }
+.prose pre:focus-visible { outline:2px solid var(--garnet); outline-offset:3px }
+.prose pre code { display:block; width:max-content }
+.prose iframe, .prose video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; background:#0d1321 }
+@media (max-width:580px) {
+ .essay { padding-top:1.45rem }
+ .essay h1 { font-size:clamp(2.15rem,9.7vw,3.3rem) }
+ .prose pre { font-size:1.05rem; padding:.9em }
+ .frontispiece { margin-bottom:1.5rem }
+}
+@media print {
+ .prose pre { white-space:pre-wrap; overflow-wrap:anywhere }
+ .prose pre code { width:auto }
+ .prose iframe, .prose video { display:none }
+}

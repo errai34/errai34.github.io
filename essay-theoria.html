@@ -1,0 +1,90 @@
+---
+permalink: /theoria/
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theoria · Ioana Ciucă</title>
+<meta name="author" content="Ioana Ciucă">
+<meta name="description" content="From the Ancient Greek: the act of pure beholding, seeing what is before naming it. Here I share some of my recent research and the things I am deeply…">
+<meta property="og:title" content="Theoria · Ioana Ciucă">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://errai34.github.io/theoria/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcf8f1">
+<link rel="canonical" href="https://errai34.github.io/theoria/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2213%22%20r%3D%2210%22%20fill%3D%22%23802239%22%2F%3E%3Cpath%20fill%3D%22%23b1742b%22%20d%3D%22M1%2021Q18%2032%2035%2021Q18%2038%201%2021Z%22%2F%3E%3C%2Fsvg%3E">
+<script>
+try {
+ if(localStorage.getItem('jo-light')==='night'){
+  document.documentElement.dataset.theme='night';
+  document.querySelector('meta[name=theme-color]').content='#0d1321';
+ }
+} catch {}
+</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/poetry/poetry.css">
+<link rel="stylesheet" href="/reading.css">
+<script defer src="/poetry/theme.js"></script>
+<noscript><style>#night{display:none}</style></noscript>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+<defs>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+</defs>
+</svg>
+<header class="masthead">
+ <div class="frame mast">
+  <a class="brand" href="/" aria-label="Ioana Ciucă, home">Ioana Ciucă</a>
+  <a class="collection-link" href="/#writing">All writing</a>
+  <button id="night" class="iconbutton" type="button" title="Switch to night mode" aria-label="Switch to night mode"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+ </div>
+</header>
+<main id="main" class="frame" tabindex="-1">
+ <article class="poem essay">
+  <header>
+   <div class="dateline"><a href="/#writing">Arcadia</a></div>
+   <h1>Theoria</h1>
+   <span class="by">Ioana Ciucă</span>
+   
+  </header>
+  <div class="stanzas prose">
+<p><em>From the Ancient Greek: the act of pure beholding, seeing what is before naming it.</em></p>
+<hr>
+<p>Here I share some of my recent research and the things I am deeply excited for the next year.</p>
+<p>For the past year, together with our team at the Center for Decoding the Universe @Stanford, we've been trying to answer a simple but critical question: can AI agents replicate our scientific research? Can they set up the experimental pipeline, code the method, and get the answer we did through many restless days (and nights) of thinking and debugging?</p>
+<p>To find out, we built <strong>ReplicationBench</strong>, a bold project led by the one and only Christine Ye working closely with Sihan Yuan and Suchetha Cooray as well as our team of astrophysicists and computer scientists at Stanford and SLAC. We took 19 peer-reviewed astrophysics papers and decomposed them into 121 expert-written tasks, each co-developed with the original paper authors, each targeting a key scientific result. The tasks span experimental setup, derivations, data analysis, and full codebase implementation. We evaluated frontier language models in agentic environments, measuring both <strong>faithfulness</strong> (did the agent adhere to the original methods?) and <strong>correctness</strong> (did it get the right answer?).</p>
+<p>The best-performing model at the time scored just under 20%.</p>
+<p>When we analyzed the agent trajectories with domain experts, we found a rich set of failure modes: agents that submitted early, incorrectly claiming the task was impossible. Agents that executed plausible-looking but wrong procedures. Agents that defaulted to simplified methodologies when the real work required careful, context-dependent choices.  Agents that simply gave up.</p>
+<p>Astrophysics is a particularly good testbed for this because the workflows are entirely computational. We have archival data, open-source code, strong reproducibility norms. If agents can't replicate research here, in a domain purpose-built for reproducibility, the implications extend well beyond our field. </p>
+<p>You might ask what comes next. Once agents can do our science, can they do new science? Stay tuned for our upcoming project!</p>
+<p>→ <a href="https://arxiv.org/abs/2510.24591">Read the paper: ReplicationBench</a></p>
+<hr>
+<p>In parallel, with the wonderful team at UniverseTBD, we've  been working on the other side of the problem: can AI systems generate scientific hypotheses that are both novel <em>and</em> feasible? Through <strong>Sparks of Science</strong>, we built HypoGen, which is a dataset of structured problem-hypothesis pairs using what we call a Bit-Flip-Spark schema, where the <em>Bit</em> is the conventional assumption, the <em>Spark</em> is the key insight, and the <em>Flip</em> is the new direction. It's an attempt to formalise the creative leap at the heart of research, and to measure whether language models can learn to make it.</p>
+<p>→ <a href="https://arxiv.org/abs/2504.12976">Read the paper: Sparks of Science</a></p>
+<hr>
+<p>Together with my dear friend Pranav Agarwal (Wayve), we've also been exploring what these models reveal about themselves when they reason. With <strong>Supernova Event Dataset</strong>, we asked LLMs to extract and rank the most critical events from biographies, historical moments, and scientific discoveries — a subjective, long-context task that requires causal reasoning with no single right answer. What we found is that different models exhibit distinct and consistent personality-like patterns: some reason emotionally, others analytically, others through strategic framing. Understanding these patterns matters if we want to build systems we can actually trust with scientific thought.</p>
+<p>→ <a href="https://arxiv.org/abs/2506.12189">Read the paper: Supernova Event Dataset</a></p>
+<hr>
+<p>So where do we go from here? What am I excited about?</p>
+<p>I am now obsessed with what it would take to build <strong>multi-agent cognitive architectures</strong> capable of driving the next scientific breakthrough. Not a single model that knows everything, but systems where multiple AI agents, each with different roles, different epistemic tendencies, different failure modes, collaborate with human scientists in ways we are yet to identify. What would it look like to design an architecture where the agents challenge each other, where the human remains a deep thinker in the loop, where the system as a whole sees further than any single mind?</p>
+<p>We don't have the answer yet. But I believe the path forward is a mix of understanding where agents fail, how they shift the texture of human thought, and how creative leaps happens. I find it likely that the next breakthrough won't come from either AI or humans alone. It will come from the architecture of the collaboration itself.</p>
+<h2>More here</h2>
+<ul><li><a href="https://arxiv.org/abs/2510.24591">ReplicationBench — full paper</a></li><li><a href="https://arxiv.org/abs/2504.12976">Sparks of Science — hypothesis generation</a></li><li><a href="https://arxiv.org/abs/2506.12189">Supernova Event Dataset — LLM personality and interpretability</a></li><li><a href="https://kipac.stanford.edu/">Center for Decoding the Universe @ Stanford</a></li><li><a href="https://universetbd.org/">UniverseTBD — our international AI × science collective</a></li></ul>
+<hr>
+<p><em>Ioana (Jo) Ciucă is a Research Scientist at Stanford's Kavli Institute for Particle Astrophysics and Cosmology, and co-founder of UniverseTBD.</em> <em>Reach her at iciuca@stanford.edu</em></p>
+  </div>
+  <nav class="turn" aria-label="More writing">
+   <a class="textlink" href="/#writing">All writing</a>
+   <a class="next" href="/how-i-use-ai-in-my-research-2/"><span>Read next</span><em>How I use AI in my research</em></a>
+  </nav>
+ </article>
+</main>
+</body>
+</html>

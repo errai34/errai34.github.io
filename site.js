@@ -25,17 +25,19 @@ const paperRow = key => {
 one('#paper-list').innerHTML=Object.keys(papers).map(paperRow).join('');
 const posts = [
   ["poem", "One Thousand and One Rooms", "29 Dec 2025", "poetry/one-thousand-and-one-rooms.html"],
-  ["essay", "All The Big Stories", "20 Dec 2025", "https://www.iciuca.com/all-the-big-stories/"],
-  ["essay", "Reflections on the past year", "19 Oct 2025", "https://www.iciuca.com/one-year/"],
+  ["essay", "All The Big Stories", "20 Dec 2025", "all-the-big-stories/"],
+  ["essay", "Reflections on the past year", "19 Oct 2025", "one-year/"],
   ["poem", "Immer Wo", "12 Oct 2025", "poetry/immer-wo.html"],
-  ["science", "Our story, gone supernova", "2 Jul 2025", "https://www.iciuca.com/our-stories-the-roots/"],
+  ["science", "🤖 Mini-Transformer with NumPy: A Hands-On Tutorial", "10 Sep 2025", "mini-transformer-with-numpy-a-hands-on-tutorial/"],
+  ["science", "Our story, gone supernova", "2 Jul 2025", "our-stories-the-roots/"],
   ["poem", "These are not just words", "24 Jun 2025", "poetry/these-are-not-just-words.html"],
-  ["essay", "Se fue, se fue", "27 Apr 2025", "https://www.iciuca.com/se-fue/"],
-  ["essay", "How I learnt to love tech and why stories matter", "8 Jan 2025", "https://www.iciuca.com/how-i-learnt-to-love-tech-and-why-stories-matter/"],
-  ["science", "How I use AI in my research", "2 Jan 2025", "https://www.iciuca.com/how-i-use-ai-in-my-research-2/"],
-  ["essay", "To a city I love", "26 Dec 2024", "https://www.iciuca.com/hey-san-francisco-2/"],
+  ["essay", "Se fue, se fue", "27 Apr 2025", "se-fue/"],
+  ["essay", "How I learnt to love tech and why stories matter", "8 Jan 2025", "how-i-learnt-to-love-tech-and-why-stories-matter/"],
+  ["science", "How I use AI in my research", "2 Jan 2025", "how-i-use-ai-in-my-research-2/"],
+  ["essay", "To a city I love", "26 Dec 2024", "hey-san-francisco-2/"],
   ["poem", "Here's looking at you, kid", "14 Jul 2024", "poetry/heres-looking-at-you-kid.html"],
   ["poem", "astronomy - a love letter in three parts", "13 May 2024", "poetry/a-love-letter-in-three-parts.html"],
+  ["science", "UniverseTBD: Big Bang done right", "31 Dec 2023", "universetbd-how-it-all-began/"],
   ["poem", "True Love", "6 Jan 2023", "poetry/true-love.html"]
 ];
 const projects = {
@@ -52,7 +54,7 @@ const projects = {
    'I coordinate the Frontier AI pillar at Stanford’s Center for Decoding the Universe. With DiscoveryAgent, scientists can change course mid-experiment. In a search for nearby galaxies, I guided the system to use both images and measurements of how bright the galaxies were.',
    'How do we build collaborative AI systems that help us discover the unexpected and make sense of it?'
   ],
-  links:[['DiscoveryAgent',paperURL('discovery')],['ReplicationBench',paperURL('replication')],['Watch my CosmicAI seminar',seminar],['Sparks of Science',paperURL('sparks')],['HypoGen · Open data','https://huggingface.co/datasets/UniverseTBD/hypogen-dr1'],['Theoria · A personal essay','https://www.iciuca.com/theoria/']]
+  links:[['DiscoveryAgent',paperURL('discovery')],['ReplicationBench',paperURL('replication')],['Watch my CosmicAI seminar',seminar],['Sparks of Science',paperURL('sparks')],['HypoGen · Open data','https://huggingface.co/datasets/UniverseTBD/hypogen-dr1'],['Theoria · A personal essay','theoria/']]
  },
  galaxy: {
   paragraphs:[

@@ -1,0 +1,363 @@
+---
+permalink: /mini-transformer-with-numpy-a-hands-on-tutorial/
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🤖 Mini-Transformer with NumPy: A Hands-On Tutorial · Ioana Ciucă</title>
+<meta name="author" content="Ioana Ciucă">
+<meta name="description" content="Learning Objectives By completing this tutorial, you will: Understand how to build a transformer step-by-step: from tokenization -&gt; embedding -&gt; transformer…">
+<meta property="og:title" content="🤖 Mini-Transformer with NumPy: A Hands-On Tutorial · Ioana Ciucă">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://errai34.github.io/mini-transformer-with-numpy-a-hands-on-tutorial/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcf8f1">
+<link rel="canonical" href="https://errai34.github.io/mini-transformer-with-numpy-a-hands-on-tutorial/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2213%22%20r%3D%2210%22%20fill%3D%22%23802239%22%2F%3E%3Cpath%20fill%3D%22%23b1742b%22%20d%3D%22M1%2021Q18%2032%2035%2021Q18%2038%201%2021Z%22%2F%3E%3C%2Fsvg%3E">
+<script>
+try {
+ if(localStorage.getItem('jo-light')==='night'){
+  document.documentElement.dataset.theme='night';
+  document.querySelector('meta[name=theme-color]').content='#0d1321';
+ }
+} catch {}
+</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/poetry/poetry.css">
+<link rel="stylesheet" href="/reading.css">
+<script defer src="/poetry/theme.js"></script>
+<noscript><style>#night{display:none}</style></noscript>
+<meta property="og:image" content="https://errai34.github.io/assets/mini-transformer.webp">
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+<defs>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+</defs>
+</svg>
+<header class="masthead">
+ <div class="frame mast">
+  <a class="brand" href="/" aria-label="Ioana Ciucă, home">Ioana Ciucă</a>
+  <a class="collection-link" href="/#writing">All writing</a>
+  <button id="night" class="iconbutton" type="button" title="Switch to night mode" aria-label="Switch to night mode"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+ </div>
+</header>
+<main id="main" class="frame" tabindex="-1">
+ <article class="poem essay">
+  <header>
+   <div class="dateline"><a href="/#writing">Arcadia</a><span aria-hidden="true">·</span><time datetime="2025-09-10">10 September 2025</time></div>
+   <h1>🤖 Mini-Transformer with NumPy: A Hands-On Tutorial</h1>
+   <span class="by">Ioana Ciucă</span>
+   <div class="frontispiece"><img alt="" src="/assets/mini-transformer.webp" width="1254" height="419" decoding="async"></div>
+  </header>
+  <div class="stanzas prose">
+<h2>Learning Objectives</h2>
+<p>By completing this tutorial, you will:</p>
+<ul><li>Understand how to build a transformer step-by-step: from tokenization -&gt; embedding -&gt; transformer block -&gt; output logits.</li><li>Implement a transformer with a single attention layer and no MLP layer</li><li>Visualize how attention works</li></ul>
+<p>Through this tutorial, you will implement the folllowing:</p>
+<h3>1. <strong>Tokenizer</strong></h3>
+<p>Transform text into numbers that the model can process.</p>
+<h3>2. <strong>Embeddings</strong></h3>
+<ul><li>Token embeddings: Learn representations for each token.</li><li>If we have time: Sinusoidal positional encoding, which tell the model about token order.</li></ul>
+<h3>3. <strong>Single-Head Causal Self-Attention</strong></h3>
+<ul><li><strong>Query (W_Q)</strong>, <strong>Key (W_K)</strong>, <strong>Value (W_V)</strong> projections</li><li>Attention scores with causal masking</li><li>Softmax normalization</li><li>Simple residual connections</li></ul>
+<h3>4. <strong>Output Layer</strong></h3>
+<p>Linear transformation to predict the next token.</p>
+<h2>Imports &amp; helpers</h2>
+<pre tabindex="0"><code>import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+np.random.seed(42)
+</code></pre>
+<h2>1. The Tokenizer</h2>
+<p>Before a neural network can understand text, we need to convert words into numbers. This process, <strong>tokenization</strong>, is the starting point of training a language model, from BERT to GPT.</p>
+<p>Below, we implement a super simple tokenizer.</p>
+<pre tabindex="0"><code>def tokenize(text):
+    """Split text into tokens, handling punctuation as separate tokens."""
+    # Basic lowercase
+    text = text.lower()
+    # Add spaces around punctuation
+    punct = '.,!?;:"()[]&#123;}'
+    for p in punct:
+        text = text.replace(p, f' &#123;p} ')
+    # Split on whitespace
+    return text.split()
+
+def build_vocab(texts, min_freq=1):
+    from collections import Counter
+    tokens = []
+    for t in texts:
+        tokens.extend(tokenize(t))
+    counts = Counter(tokens)
+    # Keep tokens with frequency &gt;= min_freq
+    vocab = ['&lt;PAD&gt;', '&lt;UNK&gt;'] + [tok for tok, c in counts.items() if c &gt;= min_freq]
+    token_to_id = &#123;tok: i for i, tok in enumerate(vocab)}
+    id_to_token = &#123;i: tok for tok, i in token_to_id.items()}
+    return token_to_id, id_to_token, vocab
+
+def encode(text, token_to_id):
+    return [token_to_id.get(tok, token_to_id['&lt;UNK&gt;']) for tok in tokenize(text)]
+
+def decode(ids, id_to_token):
+    return ' '.join([id_to_token.get(i, '&lt;UNK&gt;') for i in ids])
+</code></pre>
+<h3>Try it out :)</h3>
+<pre tabindex="0"><code># Example usage
+texts = ["Hello, world!", "Hello there.", "This is an example!"]
+token_to_id, id_to_token, vocab = build_vocab(texts)
+print(f"Vocabulary size: &#123;len(vocab)}")
+print("Tokens:", vocab[:20])
+
+encoded = encode("Hello world!", token_to_id)
+print("Encoded:", encoded)
+print("Decoded:", decode(encoded, id_to_token))
+</code></pre>
+<h2>We can build and understand a tiny astronomy corpus.</h2>
+<pre tabindex="0"><code>texts = [
+    "O B A F G K M O B A F G K M O B A F G K M",
+    "The Sun is a G type star in the Milky Way.",
+    "Betelgeuse is an M type star.",
+    "Stars like the Sun are main-sequence G stars.",
+    "Sirius is a bright A type star.",
+    "Proxima Centauri is an M dwarf.",
+    "Vega is an A type star in Lyra.",
+    "Rigel is a B type supergiant.",
+]
+token_to_id, id_to_token, vocab = build_vocab(texts, min_freq=1)
+print(f"Vocab size: &#123;len(vocab)}")
+print("Sample tokens:", vocab[:20])
+
+def batch_encode(texts, token_to_id):
+    return [encode(t, token_to_id) for t in texts]
+
+encoded_corpus = batch_encode(texts, token_to_id)
+for i, (t, e) in enumerate(zip(texts, encoded_corpus)):
+    print(i, t)
+    print(" -&gt;", e)
+</code></pre>
+<p>Let us compare our tokenizer with the tokenizer used with the GPT-2 model. Try to tokenize some funky words like "unbelievable" or "artificial." What do you notice?</p>
+<pre tabindex="0"><code># Install: pip install tiktoken
+import tiktoken
+
+def demo_gpt2_tokenizer(sentence):
+    # Use GPT-2's tokenizer
+    enc = tiktoken.get_encoding("gpt2")
+
+    tokens = enc.encode(sentence)
+    print("Token IDs:", tokens)
+    print("Decoded:", enc.decode(tokens))
+
+demo_gpt2_tokenizer("Transformers are amazing!")
+</code></pre>
+<h2>2. Embeddings</h2>
+<p>Remember our tokens <code>[5, 87, 42]</code>? These numbers don't mean anything to a neural network yet. We need to convert each token into a <strong>vector</strong> that can capture meaning.</p>
+<p><strong>The Problem with Order</strong>: Transformers process multiple tokens at once. But word order matters!- "The cat ate the mouse" ≠ "The mouse ate the cat" 🐱🐭</p>
+<p>A solution is to add position information to each embedding using sinusoidal positional encoding.</p>
+<p><strong>In simple terms:</strong></p>
+<ul><li>Even dimensions use <code>sin</code>, odd dimensions use <code>cos</code></li><li>Each dimension oscillates at a different frequency</li><li> This creates a unique "fingerprint" for each position!</li></ul>
+<p><strong>Final embedding</strong> = Token embedding + Positional encoding</p>
+<pre tabindex="0"><code>def one_hot_encode(ids, vocab_size):
+    arr = np.zeros((len(ids), vocab_size), dtype=np.float32)
+    for i, idx in enumerate(ids):
+        arr[i, idx] = 1.0
+    return arr
+
+def embed(ids, vocab_size, d_model, seed=42):
+    np.random.seed(seed)
+    W_emb = np.random.randn(vocab_size, d_model).astype(np.float32) * 0.01
+    return W_emb[ids], W_emb  # return embeddings and the table
+</code></pre>
+<pre tabindex="0"><code># Demo
+ids = encode("The Sun is a G type star", token_to_id)
+X_onehot = one_hot_encode(ids, len(vocab))
+X_emb, W_emb = embed(ids, len(vocab), d_model=16)
+
+print("One-hot shape:", X_onehot.shape)
+print("Emb shape:", X_emb.shape)
+</code></pre>
+<h2>Sinusoidal Position Encoding</h2>
+<pre tabindex="0"><code>def sinusoidal_position_encoding(seq_len, d_model):
+    pos = np.arange(seq_len)[:, None]  # (seq_len, 1)
+    i = np.arange(d_model)[None, :]    # (1, d_model)
+
+    angles = pos / np.power(10000, (2 * (i // 2)) / d_model)
+    enc = np.zeros((seq_len, d_model), dtype=np.float32)
+    enc[:, 0::2] = np.sin(angles[:, 0::2])  # even indices
+    enc[:, 1::2] = np.cos(angles[:, 1::2])  # odd indices
+    return enc
+
+# Quick visualization helper
+def plot_positional_encoding(enc, title="Positional Encoding"):
+    plt.figure(figsize=(8, 3))
+    plt.imshow(enc.T, aspect='auto', origin='lower')
+    plt.colorbar()
+    plt.title(title)
+    plt.xlabel("Position")
+    plt.ylabel("Dimension")
+    plt.tight_layout()
+</code></pre>
+<pre tabindex="0"><code>enc = sinusoidal_position_encoding(seq_len=50, d_model=16)
+plot_positional_encoding(enc)
+</code></pre>
+<h2>3. Single-Head Causal Self-Attention</h2>
+<p>We implement a minimal, readable attention block:</p>
+<ul><li>Linear projections for <strong>queries (Q)</strong>, <strong>keys (K)</strong>, and <strong>values (V)</strong></li><li>Scaled dot-product attention with causal masking</li><li>Softmax normalization</li><li>Residual connection</li></ul>
+<pre tabindex="0"><code>def causal_mask(seq_len):
+    return np.triu(np.ones((seq_len, seq_len), dtype=np.float32), k=1) * -1e9
+
+def softmax(x, axis=-1):
+    x = x - np.max(x, axis=axis, keepdims=True)
+    e = np.exp(x)
+    return e / np.sum(e, axis=axis, keepdims=True)
+
+class SelfAttention:
+    def __init__(self, d_model, seed=42):
+        rng = np.random.default_rng(seed)
+        self.W_q = rng.normal(scale=0.02, size=(d_model, d_model)).astype(np.float32)
+        self.W_k = rng.normal(scale=0.02, size=(d_model, d_model)).astype(np.float32)
+        self.W_v = rng.normal(scale=0.02, size=(d_model, d_model)).astype(np.float32)
+        self.scale = np.sqrt(d_model).astype(np.float32)
+
+    def __call__(self, X):
+        """
+        X: (T, d_model) where T is sequence length
+        Returns: (T, d_model)
+        """
+        Q = X @ self.W_q
+        K = X @ self.W_k
+        V = X @ self.W_v
+
+        scores = (Q @ K.T) / self.scale  # (T, T)
+        scores = scores + causal_mask(scores.shape[0])  # prevent attending to future tokens
+        attn = softmax(scores, axis=-1)  # (T, T)
+        out = attn @ V                   # (T, d_model)
+        return out, attn
+</code></pre>
+<pre tabindex="0"><code># Demo on a short sequence
+ids = encode("the sun is a g type star", token_to_id)
+X, _ = embed(ids, len(vocab), d_model=16)
+attn_block = SelfAttention(d_model=16)
+
+out, attn = attn_block(X)
+print("Input shape:", X.shape)
+print("Output shape:", out.shape)
+print("Attention shape:", attn.shape)
+</code></pre>
+<pre tabindex="0"><code>def plot_attention(attn, tokens):
+    plt.figure(figsize=(5, 4))
+    plt.imshow(attn, origin='lower', aspect='auto')
+    plt.xticks(range(len(tokens)), tokens, rotation=90)
+    plt.yticks(range(len(tokens)), tokens)
+    plt.colorbar(label="Attention weight")
+    plt.tight_layout()
+</code></pre>
+<pre tabindex="0"><code>tokens = [id_to_token[i] for i in ids]
+plot_attention(attn, tokens)
+</code></pre>
+<h2>Add a simple residual connection</h2>
+<pre tabindex="0"><code>class ResidualSelfAttention(SelfAttention):
+    def __call__(self, X):
+        out, attn = super().__call__(X)
+        return X + out, attn
+</code></pre>
+<pre tabindex="0"><code>res_block = ResidualSelfAttention(d_model=16)
+out_res, attn_res = res_block(X)
+print("Residual output shape:", out_res.shape)
+</code></pre>
+<h2>4. Output Layer -&gt; Logits for Next-Token Prediction</h2>
+<p>A small linear layer maps from the model dimension back to the vocabulary size to produce logits over the next token.</p>
+<pre tabindex="0"><code>class OutputHead:
+    def __init__(self, d_model, vocab_size, seed=42):
+        rng = np.random.default_rng(seed)
+        self.W = rng.normal(scale=0.02, size=(d_model, vocab_size)).astype(np.float32)
+        self.b = np.zeros((vocab_size,), dtype=np.float32)
+
+    def __call__(self, X):
+        # X: (T, d_model)
+        return X @ self.W + self.b
+</code></pre>
+<pre tabindex="0"><code>head = OutputHead(d_model=16, vocab_size=len(vocab))
+logits = head(out_res)  # (T, vocab_size)
+print("Logits shape:", logits.shape)
+print("Sample logits row (first token):", logits[0][:10])
+</code></pre>
+<h2>5. Putting It Together: A Tiny Forward Pass</h2>
+<pre tabindex="0"><code>def tiny_forward(text, token_to_id, d_model=16, seed=42):
+    # Encode + embed
+    ids = encode(text, token_to_id)
+    X, _ = embed(ids, len(vocab), d_model=d_model)
+
+    # Attention block with residual
+    attn_block = ResidualSelfAttention(d_model=d_model, seed=seed)
+    H, attn = attn_block(X)
+
+    # Output head
+    head = OutputHead(d_model=d_model, vocab_size=len(vocab), seed=seed)
+    logits = head(H)
+    return ids, logits, attn
+
+ids, logits, attn = tiny_forward("the sun is a g type star", token_to_id, d_model=16)
+print("Forward shapes -&gt; ids:", len(ids), "| logits:", logits.shape, "| attn:", attn.shape)
+</code></pre>
+<pre tabindex="0"><code>def predict_next_token(ids, logits, id_to_token, top_k=5):
+    # Use the last position
+    last_logits = logits[-1]
+    # Softmax for probabilities (for reporting)
+    probs = softmax(last_logits)
+    # Top-k indices
+    top_idx = np.argsort(-probs)[:top_k]
+    return [(id_to_token[i], float(probs[i])) for i in top_idx]
+
+preds = predict_next_token(ids, logits, id_to_token, top_k=5)
+for tok, p in preds:
+    print(f"&#123;tok:&gt;12s}  &#123;p:.4f}")
+</code></pre>
+<h2>6. Training Sketch: Cross-Entropy</h2>
+<p>Below is a simple sketch of token-level cross-entropy over the next-token prediction. This is for pedagogy; it is <strong>not optimized</strong>.</p>
+<pre tabindex="0"><code>def cross_entropy_loss(logits, targets):
+    # logits: (T, V), targets: (T,)
+    # Compute softmax and negative log-likelihood
+    probs = softmax(logits, axis=-1)
+    n = logits.shape[0]
+    eps = 1e-9
+    log_probs = -np.log(probs[np.arange(n), targets] + eps)
+    return float(np.mean(log_probs))
+</code></pre>
+<pre tabindex="0"><code># Create a dummy target: shift by one (predict the next token)
+targets = np.array(ids[1:] + [ids[-1]], dtype=np.int64)
+loss = cross_entropy_loss(logits, targets)
+print("CE loss:", loss)
+</code></pre>
+<h2>7. Visualizing Attention on the Corpus </h2>
+<pre tabindex="0"><code>def visualize_sentence_attention(sentence):
+    ids = encode(sentence, token_to_id)
+    X, _ = embed(ids, len(vocab), d_model=16)
+    attn_block = ResidualSelfAttention(d_model=16)
+    _, attn = attn_block(X)
+    tokens = [id_to_token[i] for i in ids]
+    plot_attention(attn, tokens)
+
+visualize_sentence_attention("vega is an a type star in lyra .")
+</code></pre>
+<hr>
+<h2>Wrap-up</h2>
+<ul><li>You built a <strong>readable, NumPy-only transformer core</strong>: tokenization → embeddings → <strong>single-head causal self-attention</strong> → output logits.</li><li>You saw how causal masking prevents peeking at the future.</li><li>This scaffold can be extended with multi-head attention, layer normalization, an MLP, and training loops.</li></ul>
+<p><strong>Next steps</strong></p>
+<ul><li>Add <strong>layer normalization</strong> and a simple <strong>2-layer MLP</strong> block.</li><li>Stack multiple attention blocks; try <strong>multi-head attention</strong>.</li><li>Train on a small corpus and monitor loss.</li></ul>
+<p><strong>Further reading</strong></p>
+<ul><li>“Attention Is All You Need” (Vaswani et al., 2017)</li><li>Annotated Transformer (Harvard NLP)</li></ul>
+  </div>
+  <nav class="turn" aria-label="More writing">
+   <a class="textlink" href="/#writing">All writing</a>
+   <a class="next" href="/how-i-use-ai-in-my-research-2/"><span>Read next</span><em>How I use AI in my research</em></a>
+  </nav>
+ </article>
+</main>
+</body>
+</html>
