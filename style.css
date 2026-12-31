@@ -87,9 +87,14 @@ h1 em{letter-spacing:-.045em}
 .solid,.textlink{display:inline-flex;align-items:center;justify-content:center;font:500 1rem/1.5 var(--sans);min-height:42px}
 .solid{color:var(--paper);background:var(--ink);padding:13px 24px;border-radius:60px}
 .solid:hover{background:var(--garnet);color:var(--paper)}
-.author{max-width:45rem;text-align:center}
+.author{max-width:56rem;display:grid;grid-template-columns:minmax(0,1fr) 37%;align-items:center;column-gap:7%}
+.portrait{width:100%;aspect-ratio:1;justify-self:center}
+.portrait img{display:block;width:100%;height:auto;
+  --edge:radial-gradient(closest-side,#000 76%,#000e 84%,transparent 100%);
+  -webkit-mask-image:var(--edge);mask-image:var(--edge)}
+.portrait [data-art=day]{mix-blend-mode:multiply;filter:brightness(1.025)}
 .words h2{font-size:clamp(3rem,4.6vw,4.85rem)}
-.words p{font:400 clamp(1.35rem,1.85vw,1.78rem)/1.5 var(--serif);letter-spacing:-.012em;margin:1.4rem auto 1rem;max-width:43ch;text-wrap:balance}
+.words p{font:400 clamp(1.35rem,1.85vw,1.78rem)/1.5 var(--serif);letter-spacing:-.012em;margin:1.4rem 0 1rem;max-width:43ch;text-wrap:balance}
 .prose p{font-size:clamp(1.06rem,1.34vw,1.24rem);margin:.9em 0}
 footer{justify-content:space-between;padding-block:2.7rem;font-size:.97rem;gap:1.25rem;border-top:1px solid var(--line)}
 footer .brand{font-size:1.55rem}
@@ -208,6 +213,8 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
  .pair section{padding:2.5rem 0}.pair .spot{width:132px;margin-bottom:.65rem}
  .pair p{margin:.9rem auto;font-size:1.02rem}.pair h2{font-size:2.7rem}
  .actions,.pair .actions{gap:1.35rem}.textlink,.solid{font-size:.985rem}
+ .author{grid-template-columns:1fr;row-gap:1.35rem;text-align:center;padding-block:2.6rem 3rem}
+ .portrait{width:min(64%,14rem);grid-row:1}
  .words h2{font-size:2.8rem}
  .words p{margin:1.12rem auto .8rem;font-size:clamp(1.23rem,5vw,1.42rem)}
  footer{flex-direction:column;gap:7px;text-align:center;padding-block:2.2rem}
