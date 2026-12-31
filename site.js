@@ -119,7 +119,7 @@ themeButton.onclick=()=>{
  setTheme(document.documentElement.dataset.theme!=='night');
  try{localStorage.setItem('jo-light',document.documentElement.dataset.theme)}catch{}
 };
-const cvEntry = (date,head,line) => '<div class="entry"><small>'+date+'</small><div><strong>'+head+'</strong><p>'+line+'</p></div></div>';
+const cvEntry = (date,head,line) => '<div class="entry"><small>'+date+'</small><div><strong>'+head+'</strong>'+(line ? '<p>'+line+'</p>' : '')+'</div></div>';
 const cvPanel = () => `<div class="cv-sheet">
  <div class="label">Selected CV · December 2026</div>
  <h2 id="dialogtitle">Ioana Ciucă</h2>
@@ -141,8 +141,8 @@ const cvPanel = () => `<div class="cv-sheet">
   <small>Ojai, California · March 2026</small>
  </div>
  <h3>Research leadership</h3>
- ${cvEntry('Nov 2026 – present','Project Scientist · <a href="'+grant+'">Stanford HAI Hoffman–Yee Research Grant</a>','I coordinate a team building AI to help astronomers weigh competing explanations for alerts from the Vera C. Rubin Observatory.')}
- ${cvEntry('Oct 2024 – present','Frontier AI Pillar Coordinator · <a href="'+center+'">Center for Decoding the Universe, Stanford</a>','I guided DiscoveryAgent’s search for nearby galaxies and supervised ReplicationBench, a test of AI agents on 20 astrophysics papers.')}
+ ${cvEntry('Nov 2026 – present','Project Scientist · <a href="'+grant+'">Stanford HAI Hoffman–Yee Research Grant</a>')}
+ ${cvEntry('Oct 2024 – present','AI+Science Researcher · <a href="'+center+'">Center for Decoding the Universe, Stanford</a>')}
  ${cvEntry('Apr 2023 – present','Co-Founder and Lead-in-Service · <a href="https://universetbd.org/">UniverseTBD</a>','I lead an open research lab with more than 30 contributors across four continents.')}
  <h3>Selected funding</h3>
  ${cvEntry('2026','Stanford HAI Hoffman–Yee','Project Scientist · $500,000 first-year team award')}

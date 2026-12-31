@@ -88,11 +88,7 @@ h1 em{letter-spacing:-.045em}
 .solid{color:var(--paper);background:var(--ink);padding:13px 24px;border-radius:60px}
 .solid:hover{background:var(--garnet);color:var(--paper)}
 .author{max-width:56rem;display:grid;grid-template-columns:minmax(0,1fr) 37%;align-items:center;column-gap:7%}
-.portrait{width:100%;aspect-ratio:1;justify-self:center}
-.portrait img{display:block;width:100%;height:auto;
-  --edge:radial-gradient(closest-side,#000 76%,#000e 84%,transparent 100%);
-  -webkit-mask-image:var(--edge);mask-image:var(--edge)}
-.portrait [data-art=day]{mix-blend-mode:multiply;filter:brightness(1.025)}
+.portrait{display:block;width:94%;height:auto;justify-self:center}
 .words h2{font-size:clamp(3rem,4.6vw,4.85rem)}
 .words p{font:400 clamp(1.35rem,1.85vw,1.78rem)/1.5 var(--serif);letter-spacing:-.012em;margin:1.4rem 0 1rem;max-width:43ch;text-wrap:balance}
 .prose p{font-size:clamp(1.06rem,1.34vw,1.24rem);margin:.9em 0}
