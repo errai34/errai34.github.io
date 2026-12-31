@@ -46,6 +46,7 @@ h1 em{letter-spacing:-.045em}
 .block{padding-block:clamp(4.25rem,6.75vw,7.5rem)}
 .research{padding-top:clamp(2rem,3vw,3.5rem);text-align:center}
 .research h2{font-size:clamp(2.4rem,3.48vw,3.6rem);letter-spacing:-.036em}
+.research noscript .question-text{margin:1.5rem auto .5rem;max-width:40ch}
 .questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;margin:clamp(2rem,3.2vw,3.5rem) 0 clamp(1.65rem,3vw,3rem)}
 .question{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;background:var(--paper);isolation:isolate;justify-content:flex-start;gap:1rem;padding:.35rem 0}
 /* Each transparent sprite occupies one square in a three-by-two grid.
@@ -55,7 +56,7 @@ h1 em{letter-spacing:-.045em}
 .observatory{background-position:0% 0%;translate:-2.75% -2%}
 .network{background-position:50% 0%;scale:.84;translate:0 -1%}
 .galaxy{background-position:100% 0%;translate:1.5% -1%}
-.orbits{background-position:0% 100%;translate:-1.85% 0}
+.utbd{background:url("universetbd.png") center / contain no-repeat;scale:.86}
 .book{background-position:50% 100%;translate:-.5% 0}
 .question .spot{width:clamp(130px,11.7vw,188px);margin:0 auto -2px;transition:transform .5s cubic-bezier(.27,.55,.42,1)}
 .question:hover .spot,.question:focus-visible .spot{transform:translateY(-4px)}

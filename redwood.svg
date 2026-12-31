@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="256" height="256">
+  <title>Redwood</title>
+  <style>
+    .tree{fill:#065239}
+    .light{fill:#409d77}
+    @media(prefers-color-scheme:dark){.tree{fill:#64d3a9}.light{fill:#baeacb}}
+  </style>
+  <path class="tree" fill="#065239" d="M20 .5C19 5 14 9.5 8 11q2 .9 6 .5Q11 15 4 17.8q3 1.2 10 .1C14 24 12.5 27.2 6.3 31q9.7 1 19.4 0C18 26.5 17.6 22 18 18c.4-3.8 6.9-1.7 9-5.2-9 1-5.3-7.4-7-12.3Z"/>
+  <path class="light" fill="#409d77" d="M20 .5C19 5 14 9.5 8 11c6-.3 10.9-4.2 12-10.5ZM4 17.8q7-2.8 10-6.3c-1.3 3.7-6.1 6.2-10 6.3ZM6.3 31C12.5 27.2 14 24 14 17.9 15.3 24 14 28.5 6.3 31Z"/>
+</svg>

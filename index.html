@@ -23,7 +23,9 @@
   "knowsAbout": ["Time-domain astronomy","AI for science","Galactic archaeology"]
 }
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2213%22%20r%3D%2210%22%20fill%3D%22%23802239%22%2F%3E%3Cpath%20fill%3D%22%23b1742b%22%20d%3D%22M1%2021Q18%2032%2035%2021Q18%2038%201%2021Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/redwood.svg" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <script>
 try {
  if(localStorage.getItem('jo-light')==='night'){
@@ -32,8 +34,8 @@ try {
  }
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=jo-6">
-<script src="site.js?v=jo-7" defer></script>
+<link rel="stylesheet" href="style.css?v=jo-8">
+<script src="site.js?v=jo-8" defer></script>
 </head>
 <body>
 <noscript><style>
@@ -91,29 +93,38 @@ nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-
  <section class="frame block research" id="research" tabindex="-1" aria-labelledby="research-title">
    <h2 id="research-title">Questions I’m <em>asking</em></h2>
    <noscript>
-    <p><a class="textlink" href="https://hai.stanford.edu/research/grant-programs/hoffman-yee-research-grants?section=2026-grant-recipients">How would Co-Scientist for discovery and understanding in the Rubin era look like?</a></p>
-    <p><a class="textlink" href="https://arxiv.org/abs/2611.21950">How can we build resilient and thriving interdisciplinary communities in the era of AI?</a></p>
-    <p><a class="textlink" href="https://arxiv.org/abs/2211.01006">What is the fundamental nature of dark matter?</a></p>
+    <div class="prose">
+     <p class="question-text">How can we build an AI co-scientist that helps us discover and understand the unexpected in the Rubin era?</p>
+     <a class="textlink" href="https://hai.stanford.edu/research/grant-programs/hoffman-yee-research-grants?section=2026-grant-recipients">Our Stanford HAI Hoffman–Yee project</a> · <a class="textlink" href="https://hai.stanford.edu/centers-labs/center-for-decoding-the-universe">Center for Decoding the Universe (C4DU)</a> · <a class="textlink" href="https://arxiv.org/abs/2611.21950">DiscoveryAgent</a> · <a class="textlink" href="theoria/">Theoria · A personal essay</a>
+    </div>
+    <div class="prose">
+     <p class="question-text">How do we build interdisciplinary communities that grow stronger as AI transforms science?</p>
+     <a class="textlink" href="https://universetbd.org/">UniverseTBD</a> · <a class="textlink" href="universetbd-how-it-all-began/">How it all began</a>
+    </div>
+    <div class="prose">
+     <p class="question-text">What would it take to uncover the fundamental nature of dark matter?</p>
+     <a class="textlink" href="https://academic.oup.com/mnras/article/480/2/2284/5059594">Testing dark matter annihilation with Gaia and Fermi-LAT</a>
+    </div>
    </noscript>
    <div class="questions">
     <button class="question" data-open="rubin" aria-haspopup="dialog" aria-controls="reader">
      <span class="spot observatory" aria-hidden="true"></span>
      <span class="question-copy">
-      <span class="question-text">How would Co-Scientist for discovery and understanding in the Rubin era look like?</span>
+      <span class="question-text">How can we build an AI co-scientist that helps us discover and understand the unexpected in the Rubin era?</span>
      </span>
      <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
     </button>
-    <button class="question" data-open="agents" aria-haspopup="dialog" aria-controls="reader">
+    <button class="question" data-open="community" aria-haspopup="dialog" aria-controls="reader">
      <span class="spot network" aria-hidden="true"></span>
      <span class="question-copy">
-      <span class="question-text">How can we build resilient and thriving interdisciplinary communities in the era of AI?</span>
+      <span class="question-text">How do we build interdisciplinary communities that grow stronger as AI transforms science?</span>
      </span>
      <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
     </button>
-    <button class="question" data-open="galaxy" aria-haspopup="dialog" aria-controls="reader">
+    <button class="question" data-open="darkmatter" aria-haspopup="dialog" aria-controls="reader">
      <span class="spot galaxy" aria-hidden="true"></span>
      <span class="question-copy">
-      <span class="question-text">What is the fundamental nature of dark matter?</span>
+      <span class="question-text">What would it take to uncover the fundamental nature of dark matter?</span>
      </span>
      <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
     </button>
@@ -123,7 +134,7 @@ nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-
  <div class="tint">
   <div class="frame pair">
    <section id="universetbd" aria-labelledby="utitle">
-    <div class="spot orbits" aria-hidden="true"></div>
+    <div class="spot utbd" aria-hidden="true"></div>
     <h2 id="utitle">Universe<em>TBD</em></h2>
     <p>We are a global research lab with a bold mission to democratize science for <strong><em>everyone</em></strong>. We keep our tools, data, and discoveries open from day one.</p>
     <div class="actions">

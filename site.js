@@ -5,7 +5,6 @@ const nav = one('#nav'), menu = one('#menu'), reader = one('#reader'), story = o
 const grant = 'https://hai.stanford.edu/research/grant-programs/hoffman-yee-research-grants?section=2026-grant-recipients';
 const center = 'https://hai.stanford.edu/centers-labs/center-for-decoding-the-universe';
 const mars = 'https://www.linkedin.com/posts/ioana-ciuc%C4%83-11787025_mars-conference-2020-v1-activity-7447354285329350656-HL4P';
-const seminar = 'https://cosmicai.org/hybrid-seminar-series/v/cosmic-codiscovery-with-ai-with-dr-ioana-ciuca-stanford-university';
 
 // IDs are stable so that reordering the list never changes a project or CV link.
 const papers = {
@@ -41,9 +40,19 @@ const posts = [
   ["poem", "True Love", "6 Jan 2023", "poetry/true-love.html"]
 ];
 const projectLinks = {
- rubin: [['Our Stanford HAI Hoffman–Yee project',grant],['Vera C. Rubin Observatory','https://rubinobservatory.org/']],
- agents: [['DiscoveryAgent',paperURL('discovery')],['ReplicationBench',paperURL('replication')],['Watch my CosmicAI seminar',seminar],['Sparks of Science',paperURL('sparks')],['HypoGen · Open data','https://huggingface.co/datasets/UniverseTBD/hypogen-dr1'],['Theoria · A personal essay','theoria/']],
- galaxy: [['The Gaia–Sausage–Enceladus merger',paperURL('merger')],['BINGO and the history of the Milky Way',paperURL('bingo')],['Stellar ages from Gaia spectra',paperURL('gaia')]]
+ rubin: [
+  ['Our Stanford HAI Hoffman–Yee project',grant],
+  ['Center for Decoding the Universe (C4DU)',center],
+  ['DiscoveryAgent',paperURL('discovery')],
+  ['Theoria · A personal essay','theoria/']
+ ],
+ community: [
+  ['UniverseTBD','https://universetbd.org/'],
+  ['How it all began','universetbd-how-it-all-began/']
+ ],
+ darkmatter: [
+  ['Testing dark matter annihilation with Gaia and Fermi-LAT','https://academic.oup.com/mnras/article/480/2/2284/5059594']
+ ]
 };
 function researchPanel(key,button){
  const links=projectLinks[key];
@@ -145,7 +154,10 @@ const cvPanel = () => `<div class="cv-sheet">
 </div>`;
 const contact=`<div class="label">Get in touch</div><h2 id="dialogtitle">Write to me</h2><a class="textlink address" href="mailto:iciuca@stanford.edu">iciuca@stanford.edu</a><div class="actions"><a class="solid" href="mailto:iciuca@stanford.edu">Open mail app</a><button class="textlink" id="copy">Copy email</button></div><div id="notice" role="status" class="notice"></div>`;
 // Direct links to each reading panel work in the single file and on a server.
-const routes = {cv:'#cv',rubin:'#rubin',agents:'#ai-for-science',galaxy:'#galactic-archaeology',writing:'#writing',contact:'#contact'};
+const routes = {cv:'#cv',rubin:'#rubin',community:'#communities',darkmatter:'#dark-matter',writing:'#writing',contact:'#contact'};
+// Keep previously shared links to the research panels working.
+const legacyRoutes = {'#ai-for-science':routes.community,'#galactic-archaeology':routes.darkmatter};
+const panelHash = () => legacyRoutes[location.hash] || location.hash;
 let trigger = null;
 let currentReturn = '';
 function openStory(button){
@@ -193,7 +205,7 @@ for(const button of panels){
 function dismiss(){
  if(!reader.open)return;
  const key=reader.dataset.current;
- if(location.hash===routes[key]){
+ if(panelHash()===routes[key]){
   // Go back only if this page created the entry. A deep link stays on the site.
   if(history.state?.panel===location.hash)history.back();
   else try{history.replaceState(null,'',currentReturn || location.pathname + location.search)}catch{}
@@ -209,7 +221,7 @@ reader.addEventListener('close',()=>{
  trigger=null;
 });
 function syncDialog(){
- const button=panels.find(b=>routes[b.dataset.open]===location.hash);
+ const button=panels.find(b=>routes[b.dataset.open]===panelHash());
  if(button){
   if(reader.open&&button.dataset.open===reader.dataset.current)return;
   currentReturn=history.state?.from||'';
