@@ -209,10 +209,8 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
  .pair section{padding:2.5rem 0}.pair .spot{width:132px;margin-bottom:.65rem}
  .pair p{margin:.9rem auto;font-size:1.02rem}.pair h2{font-size:2.7rem}
  .actions,.pair .actions{gap:1.35rem}.textlink,.solid{font-size:.985rem}
- .author{grid-template-columns:1fr;row-gap:1.35rem;text-align:center;padding-block:2.6rem 3rem}
- .portrait{width:min(64%,14rem);grid-row:1}
  .words h2{font-size:2.8rem}
- .words p{margin:1.12rem auto .8rem;font-size:clamp(1.23rem,5vw,1.42rem)}
+ .words p{margin:1.12rem auto .8rem;font-size:clamp(1.23rem,3.1vw,1.35rem)}
  footer{flex-direction:column;gap:7px;text-align:center;padding-block:2.2rem}
  footer .brand{margin-bottom:10px}footer a{padding:5px 0}
  .entry{grid-template-columns:1fr;gap:2px}.tools{padding:10px}#story{padding-inline:7%}
@@ -220,6 +218,10 @@ dialog::backdrop{background:rgba(24,12,17,.5);backdrop-filter:blur(4px)}
 
  .filters{justify-content:space-between;gap:8px;font-size:.96rem}
  .shelf #writing-list a{padding:16px 0;grid-template-columns:1fr;gap:5px}
+}
+@media(max-width:560px){
+ .author{grid-template-columns:1fr;row-gap:1.35rem;text-align:center;padding-block:2.6rem 3rem}
+ .portrait{width:min(64%,14rem);grid-row:1}
 }
 @media(max-width:400px){
  .intro-wrap{padding-top:33px}.connect{gap:4px}

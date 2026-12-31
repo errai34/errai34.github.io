@@ -143,10 +143,10 @@ const cvPanel = () => `<div class="cv-sheet">
  <h3>Research leadership</h3>
  ${cvEntry('Nov 2026 – present','Project Scientist · <a href="'+grant+'">Stanford HAI Hoffman–Yee Research Grant</a>')}
  ${cvEntry('Oct 2024 – present','AI+Science Researcher · <a href="'+center+'">Center for Decoding the Universe, Stanford</a>')}
- ${cvEntry('Apr 2023 – present','Co-Founder and Lead-in-Service · <a href="https://universetbd.org/">UniverseTBD</a>','I lead an open research lab with more than 30 contributors across four continents.')}
+ ${cvEntry('Apr 2023 – present','Co-Founder · <a href="https://universetbd.org/">UniverseTBD</a>','I coordinate an open research lab with over 30 contributors across four continents.')}
  <h3>Selected funding</h3>
- ${cvEntry('2026','Stanford HAI Hoffman–Yee','Project Scientist · $500,000 first-year team award')}
- ${cvEntry('2026','NASA Nancy Grace Roman Space Telescope','R-HIVE · Co-Investigator · $450,000 team award')}
+ ${cvEntry('2026','Stanford HAI Hoffman–Yee','Project Scientist · First-year team award')}
+ ${cvEntry('2026','NASA Nancy Grace Roman Space Telescope','R-HIVE · Co-Investigator · Team award')}
  <h3>Selected publications</h3>
  <div class="pubs">${['discovery','replication','merger','bingo'].map(paperRow).join('')}</div>
  <h3>Education</h3>
