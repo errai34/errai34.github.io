@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="all-writing">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -23,8 +23,8 @@ try {
  }
 } catch {}
 </script>
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="poetry.css?v=arcadia-2">
+<link rel="stylesheet" href="../style.css?v=jo-12">
+<link rel="stylesheet" href="poetry.css?v=arcadia-3">
 <script defer src="theme.js"></script>
 <noscript><style>#night{display:none}</style></noscript>
 </head>
@@ -44,13 +44,21 @@ try {
 </header>
 <main id="main" class="frame" tabindex="-1">
  <div class="collection">
+  <!-- Bare links from individual poems open the poetry view. -->
+  <span class="view-target" id="all-writing"></span>
+  <span class="view-target" id="essays"></span>
+  <span class="view-target" id="science"></span>
   <div class="spot book" aria-hidden="true"></div>
   <h1><em>Arcadia</em></h1>
   <div class="collection-views" role="navigation" aria-label="Arcadia">
-   <a href="#poetry">Poetry</a>
    <a href="#all-writing">All Writing</a>
+   <a href="#poetry">Poetry</a>
+   <a href="#essays">Essays</a>
+   <a href="#science">Science</a>
   </div>
-  <ol class="contents" role="list">
+  <span class="sr" role="status" id="collection-count"></span>
+  <ol class="contents" role="list" aria-label="Writing">
+   <li data-kind="science"><a href="../theoria/"><span>Theoria</span><time datetime="2026-03">March 2026</time></a></li>
    <li data-kind="poem"><a href="one-thousand-and-one-rooms.html"><span>One Thousand and One Rooms</span><time datetime="2025-12-29">29 Dec 2025</time></a></li>
    <li data-kind="essay"><a href="../all-the-big-stories/"><span>All The Big Stories</span><time datetime="2025-12-20">20 Dec 2025</time></a></li>
    <li data-kind="essay"><a href="../one-year/"><span>Reflections on the past year</span><time datetime="2025-10-19">19 Oct 2025</time></a></li>
@@ -71,14 +79,27 @@ try {
  </div>
 </main>
 <script>
- // Both links and the collection work with CSS alone.
- function markCollection(){
-  const view=location.hash==='#all-writing'?'#all-writing':'#poetry';
-  for(const link of document.querySelectorAll('.collection-views a')){
-   if(link.hash===view) link.setAttribute('aria-current','page');
+ // The filters also work without JavaScript. Announce changes to screen readers.
+ const views=Array.from(document.querySelectorAll('.collection-views a'));
+ function markCollection(event){
+  const view=views.find(link=>link.hash===location.hash) || views.find(link=>link.hash==='#poetry');
+  for(const link of views){
+   if(link===view) link.setAttribute('aria-current','location');
    else link.removeAttribute('aria-current');
   }
+  if(event && view.hash===location.hash) view.focus({preventScroll:true});
+  const kind={'#poetry':'poem','#essays':'essay','#science':'science'}[view.hash];
+  const count=document.querySelectorAll(kind ? '.contents li[data-kind="'+kind+'"]' : '.contents li').length;
+  document.getElementById('collection-count').textContent=view.textContent+', '+count+' pieces shown';
  }
+ // Keep the selected category in the URL when skipping the header.
+ document.querySelector('.skip').addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const main=document.getElementById('main');
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
+ });
  markCollection();
  window.addEventListener('hashchange',markCollection);
 </script>

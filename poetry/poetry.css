@@ -7,14 +7,30 @@
 .collection { max-width:47rem; margin:auto; padding:clamp(.75rem,2.8vh,2.5rem) 0 4rem }
 .collection .book { width:clamp(98px,9vw,128px); margin:0 auto }
 .collection h1 { font-size:clamp(3.5rem,5.6vw,5.4rem); text-align:center; margin:.02em auto .15em }
-.collection-views { display:flex; justify-content:center; gap:clamp(1.85rem,3.3vw,3rem); margin:0 auto clamp(1.35rem,3.6vh,2.25rem) }
+.view-target { position:absolute; top:0; left:0 }
+.collection-views { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem clamp(1rem,4vw,3rem); margin:0 auto clamp(1.35rem,3.6vh,2.25rem) }
 .collection-views a { display:inline-flex; align-items:center; min-height:46px; color:var(--ink);
  font:400 clamp(1.36rem,1.8vw,1.64rem)/1.25 var(--serif); letter-spacing:-.02em;
  border-bottom:1px solid transparent }
 .collection-views a:hover { color:var(--garnet); border-color:var(--line) }
-:root:not(:target) .collection-views a[href="#poetry"],
-#all-writing:target .collection-views a[href="#all-writing"] { color:var(--garnet); border-color:currentColor }
-:root:not(:target) .collection .contents li:not([data-kind="poem"]) { display:none }
+.collection-views a[href="#poetry"] { color:var(--garnet); border-color:currentColor }
+.view-target:target ~ .collection-views a[href="#poetry"] { color:var(--ink); border-color:transparent }
+.view-target:target ~ .collection-views a[href="#poetry"]:hover { color:var(--garnet); border-color:var(--line) }
+#all-writing:target ~ .collection-views a[href="#all-writing"],
+#essays:target ~ .collection-views a[href="#essays"],
+#science:target ~ .collection-views a[href="#science"] { color:var(--garnet); border-color:currentColor }
+.contents li:not([data-kind="poem"]) { display:none }
+.view-target:target ~ .contents li { display:none }
+#all-writing:target ~ .contents li,
+#essays:target ~ .contents li[data-kind="essay"],
+#science:target ~ .contents li[data-kind="science"] { display:list-item }
+@media (max-width:580px) {
+ .collection-views { gap:0 clamp(.65rem,3.7vw,1.25rem) }
+ .collection-views a { font-size:clamp(1.07rem,4.9vw,1.34rem); white-space:nowrap }
+}
+@media (max-width:350px) {
+ .collection-views { display:grid; grid-template-columns:repeat(2,1fr); justify-items:center; column-gap:1rem }
+}
 .contents { padding:0; margin:0; list-style:none; border-bottom:1px solid var(--line) }
 .contents a { border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:baseline; padding:1.25rem .05rem }
 .contents span { font:400 clamp(1.4rem,2.36vw,1.92rem)/1.17 var(--serif); letter-spacing:-.023em; text-wrap:balance }
