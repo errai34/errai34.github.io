@@ -33,9 +33,16 @@ try {
   document.querySelector('meta[name=theme-color]').content='#0d1321';
  }
 } catch {}
+// Start the active painting before the stylesheet arrives. Its hidden counterpart can wait.
+const eclipse = document.createElement('link');
+eclipse.rel = 'preload';
+eclipse.as = 'image';
+eclipse.fetchPriority = 'high';
+eclipse.href = document.documentElement.dataset.theme === 'night' ? 'assets/eclipse-night.webp' : 'assets/eclipse.webp';
+document.head.append(eclipse);
 </script>
-<link rel="stylesheet" href="style.css?v=jo-11">
-<script src="site.js?v=jo-11" defer></script>
+<link rel="stylesheet" href="style.css?v=jo-12">
+<script src="site.js?v=jo-12" defer></script>
 </head>
 <body>
 <noscript><style>
@@ -63,7 +70,7 @@ nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-
   <nav id="nav" aria-label="Main">
    <a href="#research">Research</a>
    <a href="https://universetbd.org/" target="_blank" rel="noopener noreferrer">UniverseTBD</a>
-   <a href="poetry/index.html">Arcadia</a>
+   <a href="poetry/index.html#all-writing">Arcadia</a>
    <a href="#about">My story</a>
    <a class="cv" id="cv-link" href="assets/Ioana-Ciuca-Selected-CV-December-2026.pdf?v=3" download="Ioana-Ciuca-Selected-CV-December-2026.pdf" data-open="cv" aria-label="View one-page CV" aria-haspopup="dialog" aria-controls="reader">CV</a>
   </nav>
@@ -73,7 +80,10 @@ nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-
 </header>
 <main id="main" tabindex="-1">
  <section id="home" tabindex="-1" class="welcome" aria-labelledby="intro">
-  <div class="panorama"><img data-art="day" class="landscape" width="1536" height="1024" src="assets/eclipse.webp" alt="A solar eclipse in a wash of amber light, reflected in still water." fetchpriority="high"><img data-art="night" class="landscape" width="1536" height="1024" src="assets/eclipse-night.webp" alt="A fine amber ring around an eclipse, reflected in dark water."></div>
+  <div class="panorama">
+   <img data-art="day" class="landscape" width="1536" height="1024" src="assets/eclipse.webp" loading="lazy" alt="A solar eclipse in a wash of amber light, reflected in still water.">
+   <img data-art="night" class="landscape" width="1536" height="1024" src="assets/eclipse-night.webp" loading="lazy" alt="A fine amber ring around an eclipse, reflected in dark water.">
+  </div>
   <div class="frame intro-wrap">
    <div class="intro">
     <h1 id="intro">Hey there, <em>world</em></h1>
@@ -136,7 +146,7 @@ nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-
    <section id="universetbd" aria-labelledby="utitle">
     <div class="spot utbd" aria-hidden="true"></div>
     <h2 id="utitle">Universe<em>TBD</em></h2>
-    <p>We are a global research lab with a bold mission to democratize science for <strong><em>everyone</em></strong>. We keep our tools, data, and discoveries open from day one.</p>
+    <p>I co-founded this global research lab to open up science to <strong><em>everyone</em></strong>. We share our tools, data, and discoveries from day one.</p>
     <div class="actions">
      <a class="textlink" href="https://universetbd.org/">Visit UniverseTBD</a>
      <a class="textlink" href="universetbd-how-it-all-began/">How it all began</a>
@@ -160,7 +170,12 @@ nav{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-
    <p>When I was a kid, I witnessed the ’99 solar eclipse reflected in a water-filled bucket from the plains of Banat, Romania.</p>
    <a class="textlink" href="my-story/" aria-label="Read the rest of my story">Read on</a>
   </div>
-  <img class="portrait" src="assets/ioana-watercolor.webp?v=2" width="1254" height="1254" alt="Watercolor portrait of Ioana Ciucă" loading="lazy" decoding="async">
+  <img class="portrait" src="assets/ioana-watercolor-640.webp"
+   srcset="assets/ioana-watercolor-320.webp 320w, assets/ioana-watercolor-480.webp 480w,
+           assets/ioana-watercolor-640.webp 640w, assets/ioana-watercolor-960.webp 960w,
+           assets/ioana-watercolor.webp?v=2 1254w"
+   sizes="auto, (max-width: 560px) min(56.32vw, 14rem), min(31vw, 19.5rem)"
+   width="640" height="640" alt="Watercolor portrait of Ioana Ciucă" loading="lazy" decoding="async">
  </section>
 </main>
 <footer class="frame">

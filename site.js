@@ -23,6 +23,7 @@ const paperRow = key => {
 };
 one('#paper-list').innerHTML=Object.keys(papers).map(paperRow).join('');
 const posts = [
+  ["science", "Theoria", "March 2026", "theoria/"],
   ["poem", "One Thousand and One Rooms", "29 Dec 2025", "poetry/one-thousand-and-one-rooms.html"],
   ["essay", "All The Big Stories", "20 Dec 2025", "all-the-big-stories/"],
   ["essay", "Reflections on the past year", "19 Oct 2025", "one-year/"],
@@ -72,7 +73,7 @@ externalLinks(document);
 const writing=`<div class="shelf">
  <h2 id="dialogtitle">Arcadia</h2>
  <div role="group" class="filters" aria-label="Filter writing">
-  <button data-filter="all" aria-pressed="true">All writing</button>
+  <button data-filter="all" aria-pressed="true">All Writing</button>
   <button data-filter="poem" aria-pressed="false">Poetry</button>
   <button data-filter="essay" aria-pressed="false">Essays</button>
   <button data-filter="science" aria-pressed="false">Science</button>
@@ -110,6 +111,7 @@ const themeButton=one('#night');
 function setTheme(night){
  const title=night?'Switch to day mode':'Switch to night mode';
  document.documentElement.dataset.theme=night?'night':'day';
+ one('.landscape[data-art="'+document.documentElement.dataset.theme+'"]').loading='eager';
  themeButton.setAttribute('title',title); themeButton.setAttribute('aria-label',title);
  themeButton.innerHTML=night?'<svg class="icon" aria-hidden="true"><use href="#sun"/></svg>':'<svg class="icon" aria-hidden="true"><use href="#moon"/></svg>';
  one('meta[name=theme-color]').content=night?'#0d1321':'#fcf8f1';
@@ -216,9 +218,16 @@ reader.addEventListener('cancel',event=>{event.preventDefault();dismiss()});
 reader.addEventListener('click',e=>{if(e.target===reader||e.target.closest('.close'))dismiss()});
 reader.addEventListener('close',()=>{
  if(reader.open)return;
- if(trigger?.getClientRects().length)trigger.focus({preventScroll:true});
- else menu.focus({preventScroll:true});
+ const target=trigger?.getClientRects().length ? trigger : menu;
  trigger=null;
+ target.focus({preventScroll:true});
+ // A shared link can open a panel before its button has ever been on screen.
+ if(target.closest('.masthead'))return;
+ const bounds=target.getBoundingClientRect();
+ const headerBottom=one('.masthead').getBoundingClientRect().bottom;
+ if(bounds.top<headerBottom || bounds.bottom>window.innerHeight){
+   target.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
+ }
 });
 function syncDialog(){
  const button=panels.find(b=>routes[b.dataset.open]===panelHash());
